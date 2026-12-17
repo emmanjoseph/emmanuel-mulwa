@@ -2,11 +2,12 @@
 
 :root {
   color-scheme: light;
-
   --background: #fff4f7;
   --foreground: #0f0f0f;
 }
-
+html {
+  scroll-behavior: smooth;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -145,4 +146,15 @@ body {
     from { transform: translateX(-50%); }
     to { transform: translateX(0); }
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-swarm-pending] [data-swarm] {
+    opacity: 0;
+    animation: swarm-failsafe 0s 4s forwards;
+  }
+}
+
+@keyframes swarm-failsafe {
+  to { opacity: 1; }
 }

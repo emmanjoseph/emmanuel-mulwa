@@ -31,7 +31,7 @@ const Cta = () => {
 
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                     <a
-                        href="mailto:hello@example.com"
+                        href="mailto:emmajoseph607@gmail.com"
                         className="group inline-flex items-center gap-4 rounded-full border-2 border-foreground bg-primary py-1.5 pl-6 pr-1.5 font-bold text-foreground shadow-[4px_4px_0_#ddf35b] transition hover:-translate-y-0.5"
                     >
                         Say hello
@@ -40,7 +40,7 @@ const Cta = () => {
             </span>
                     </a>
                     <a
-                        href="https://wa.me/254700000000"
+                        href="https://wa.me/254700441147"
                         target="_blank"
                         rel="noreferrer"
                         className="rounded-full border-2 border-card/60 px-6 py-3 font-bold transition hover:border-lime hover:text-lime"

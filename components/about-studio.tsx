@@ -105,7 +105,7 @@ export default function AboutStudio() {
     ];
 
     return (
-        <section className="max-w-7xl px-4 py-10 mx-auto space-y-10">
+        <section id={'about'} className="max-w-7xl px-4 py-10 mx-auto space-y-10">
             <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
     <span className="inline-block rounded-full border-2 border-foreground bg-card px-4 py-1.5 text-sm font-bold shadow-[2px_2px_0_#ff4d9d]">

@@ -312,7 +312,7 @@ export default function Expertise() {
             <div className="flex flex-col md:flex-row md:items-center gap-4 md:justify-between md:gap-0">
                 <div className="">
                      <span className="inline-block rounded-full border-2 border-foreground bg-card px-4 py-1.5 text-sm font-bold shadow-[2px_2px_0_#ff4d9d]">
-        ✳ EXPERTISE
+        ✳ PIPELINE
       </span>
                     <h2 className="mt-6 text-h2">
                         From idea to

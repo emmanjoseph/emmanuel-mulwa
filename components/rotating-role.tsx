@@ -31,11 +31,11 @@ export default function RotatingRole() {
             later(() => setPhase("exit"), 1020);
             later(() => {
                 setPhase("idle");
-                later(run, 2000);
+                later(run, 4500);
             }, 1350);
         };
 
-        later(run, 2000);
+        later(run, 4500);
         return () => timers.forEach(window.clearTimeout);
     }, []);
 

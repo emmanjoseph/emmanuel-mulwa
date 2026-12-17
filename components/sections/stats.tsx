@@ -39,7 +39,7 @@ const stats: Stat[] = [
         label: "03 / ANIMATION",
         title: "Motion with purpose",
         text: "Animation that guides attention and never blocks it. Reduced-motion is always respected.",
-        tags: ["Framer Motion", "GSAP", "CSS"],
+        tags: ["Framer Motion", "GSAP","CSS"],
         goal: "SMOOTH 60 FPS",
         accent: "#ff4d9d",
         span: "lg:col-span-2",
@@ -153,24 +153,116 @@ function Visual({ kind, accent }: { kind: Stat["kind"]; accent: string }) {
                 </div>
             );
 
-        case "api":
+        case "api": {
+            const nodes = [
+                { x: 34, label: "CLIENT" },
+                { x: 112, label: "ARCJET" },
+                { x: 190, label: "REDIS" },
+                { x: 268, label: "POSTGRES" },
+            ];
+            const logs = [
+                ["GET", "/listings", "200 · cached"],
+                ["POST", "/auth/login", "429 · rate limited"],
+                ["GET", "/bills/:id", "200 · db"],
+            ];
+
             return (
-                <div className="space-y-1.5 rounded-xl border border-card/10 bg-black/30 p-3 font-mono text-[11px]">
-                    {[
-                        ["GET", "/listings", "200"],
-                        ["POST", "/auth/login", "429 · rate limited"],
-                        ["GET", "/bills/:id", "200 · cached"],
-                    ].map(([method, path, status]) => (
-                        <div key={path} className="flex items-center gap-3 text-card/70">
-              <span className="w-10 font-semibold" style={{ color: accent }}>
-                {method}
-              </span>
-                            <span className="flex-1 truncate">{path}</span>
-                            <span className="text-card/45">{status}</span>
-                        </div>
-                    ))}
+                <div className="space-y-3 px-3 font-mono text-[11px]">
+                    <style>{`
+                @keyframes apiRow {
+                    0%, 4%   { opacity: .3; transform: translateX(-4px); }
+                    10%, 30% { opacity: 1;  transform: translateX(0); }
+                    40%, 100% { opacity: .3; transform: translateX(0); }
+                }
+                .api-row { animation: apiRow 6s ease-in-out infinite; }
+                @media (prefers-reduced-motion: reduce) {
+                    .api-row { animation: none; opacity: 1; }
+                    .api-packet { display: none; }
+                }
+            `}</style>
+
+                    <svg viewBox="0 0 302 78" className="h-20 w-full overflow-visible">
+                        {/* rail */}
+                        <line x1="34" y1="34" x2="268" y2="34" stroke="#fffbf520" strokeWidth="1.5" />
+                        <line x1="34" y1="34" x2="268" y2="34" stroke={accent} strokeOpacity=".35" strokeWidth="1.5" strokeDasharray="3 5" />
+
+                        {/* nodes */}
+                        {nodes.map((n) => (
+                            <g key={n.label}>
+                                <circle cx={n.x} cy="34" r="9" fill="#161617" stroke={accent} strokeOpacity=".7" />
+                                <circle cx={n.x} cy="34" r="3" fill={accent} />
+                                <text x={n.x} y="64" textAnchor="middle" fontSize="8" fill="#fffbf5" fillOpacity=".55">
+                                    {n.label}
+                                </text>
+                            </g>
+                        ))}
+
+                        {/* pulse ring on the cache node */}
+                        <circle cx="190" cy="34" r="9" fill="none" stroke={accent}>
+                            <animate attributeName="r" values="9;18" dur="3s" repeatCount="indefinite" />
+                            <animate attributeName="opacity" values=".7;0" dur="3s" repeatCount="indefinite" />
+                        </circle>
+
+                        {/* packet A: cache hit, goes to Redis and returns */}
+                        <circle className="api-packet" r="4" cy="0" fill={accent}>
+                            <animateMotion
+                                dur="3s"
+                                repeatCount="indefinite"
+                                path="M34 34 L190 34"
+                                keyPoints="0;1;1;0"
+                                keyTimes="0;.4;.5;1"
+                                calcMode="linear"
+                            />
+                        </circle>
+
+                        {/* packet B: full trip to Postgres and back */}
+                        <circle className="api-packet" r="4" fill="#ffffff">
+                            <animateMotion
+                                dur="4.5s"
+                                begin="1.2s"
+                                repeatCount="indefinite"
+                                path="M34 34 L268 34"
+                                keyPoints="0;1;1;0"
+                                keyTimes="0;.45;.55;1"
+                                calcMode="linear"
+                            />
+                        </circle>
+
+                        {/* packet C: rate limited, bounces off Arcjet */}
+                        <circle className="api-packet" r="4" fill="#ff5d5d">
+                            <animateMotion
+                                dur="2.2s"
+                                begin=".6s"
+                                repeatCount="indefinite"
+                                path="M34 34 L112 34"
+                                keyPoints="0;1;0;0"
+                                keyTimes="0;.35;.7;1"
+                                calcMode="linear"
+                            />
+                        </circle>
+                    </svg>
+
+                    {/* live request log */}
+                    <div className="space-y-1.5">
+                        {logs.map(([method, path, status], i) => (
+                            <div
+                                key={path}
+                                className="api-row flex items-center gap-3 text-card/70"
+                                style={{ animationDelay: `${i * 2}s` }}
+                            >
+                        <span className="w-10 font-semibold" style={{ color: accent }}>
+                            {method}
+                        </span>
+                                <span className="flex-1 truncate">{path}</span>
+                                <span className={status.startsWith("429") ? "text-[#ff5d5d]" : "text-card/45"}>
+                            {status}
+                        </span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             );
+        }
 
         case "fast":
             return (

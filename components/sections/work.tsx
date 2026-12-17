@@ -64,12 +64,11 @@ const projects: {
             { name: "Drizzle", Icon: SiDrizzle },
         ],
         image: "",
-        url: "https://fruitfulnesstravel.co.ke",
+        url: "https://fruitfulnesstravel.com/",
     },
 ];
 
-const cardColors = ["#ffc9e2", "#ddf35b", "#a9e6ff", "#ff4d9d"];
-const tabOffsets = ["4%", "27%", "50%", "73%"];
+const accents = ["#ff4d9d", "#ddf35b", "#a9e6ff", "#6a45ff"];
 
 const outline = "[-webkit-text-stroke:1px_#fffbf54d]";
 
@@ -189,94 +188,137 @@ export default function Work() {
           </span>
                 </h2>
 
-                <ol className="mt-24">
+                <ol className="mt-12">
                     {projects.map((p, i) => {
-                        const color = cardColors[i % 4];
+                        const accent = accents[i % 4];
                         return (
                             <li
                                 key={p.name}
-                                className="relative mt-14 first:mt-0 md:sticky"
-                                style={{ top: 88 + i * 12 }}
+                                className="relative mt-3 pt-9 first:mt-0 md:sticky"
+                                style={{ top: 88 + i * 14 }}
                             >
-                                {/* folder tab */}
+                                {/* folder tab (staggered left position, cycles every 3 cards) */}
                                 <div
-                                    className="absolute -top-10 flex h-10 w-52 items-center justify-center gap-3 rounded-t-3xl font-bold text-foreground max-sm:left-4!"
-                                    style={{ background: color, left: tabOffsets[i % 4] }}
+                                    aria-hidden
+                                    className="absolute top-0 h-10 w-44 md:w-56"
+                                    style={{
+                                        left: `${24 + (i % 3) * 190}px`,
+                                        clipPath: "polygon(0 100%, 9% 0, 91% 0, 100% 100%)",
+                                        background: "#161617",
+                                    }}
                                 >
-          <span className="grid size-7 place-items-center rounded-lg bg-foreground text-[10px] text-card">
-            ▤
-          </span>
-                                    PROJECT {String(i + 1).padStart(2, "0")}
+                                    {/* accent line on the tab */}
+                                    <div
+                                        className="absolute inset-x-[9%] top-0 h-[2px] opacity-70"
+                                        style={{ background: accent }}
+                                    />
+                                    {/* top highlight to match the card's inset shadow */}
+                                    <div className="absolute inset-x-0 top-0 h-px bg-white/10" />
                                 </div>
-
-                                {/* card */}
-                                <div
-                                    className="grid gap-4 rounded-[28px] rounded-tl-none p-4 text-foreground shadow-[8px_8px_0_#ff4d9d] md:grid-cols-[1fr_1.15fr] md:p-5"
-                                    style={{ background: color }}
+                                <article
+                                    className="rounded-sm group relative grid gap-6 overflow-hidden  border border-card/10 bg-[#161617] shadow-[inset_0_1px_0_#ffffff14,0_30px_60px_-30px_#000] transition-colors duration-300 md:grid-cols-[1fr_1.2fr] p-1 md:p-5"
+                                    style={{ "--accent": accent } as React.CSSProperties}
                                 >
+                                    {/* corner glow */}
+                                    <div
+                                        aria-hidden
+                                        className="pointer-events-none absolute -left-24 -top-28 size-72 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-40"
+                                        style={{ background: accent }}
+                                    />
+
                                     {/* info */}
-                                    <div className="flex flex-col rounded-3xl border-2 border-foreground bg-card p-6 md:p-8">
-                                        <p className="text-sm font-bold uppercase tracking-wide">Year {p.year}</p>
-                                        <p className="mt-3 text-sm font-semibold">{p.category}</p>
-                                        <hr className="my-5 border-foreground/15" />
-                                        <h3 className="text-xl font-bold">{p.name}</h3>
-                                        <p className="mt-3 text-base text-foreground/80">{p.blurb}</p>
+                                    <div className="relative flex flex-col p-3 md:p-5">
+                                        <div className="flex items-center justify-between font-mono text-[11px] text-card/50">
+              <span>
+                {String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+              </span>
+                                            <span
+                                                className="rounded-full border px-2.5 py-1 text-[10px] font-semibold"
+                                                style={{ borderColor: `${accent}66`, color: accent }}
+                                            >
+                {p.year}
+              </span>
+                                        </div>
+
+                                        <p
+                                            className="mt-8 text-6xl font-black leading-none tracking-[-0.07em] text-transparent md:text-7xl"
+                                            style={{ WebkitTextStroke: `1.5px ${accent}` }}
+                                        >
+                                            {String(i + 1).padStart(2, "0")}
+                                        </p>
+
+                                        <h3 className="mt-6 text-2xl font-bold tracking-tight">{p.name}</h3>
+                                        <p className="mt-1 font-mono text-xs text-card/45">{p.category}</p>
+                                        <p className="mt-4 max-w-md text-card/65">{p.blurb}</p>
 
                                         <div className="mt-5 flex flex-wrap gap-2">
-                                            {p.tags.map(({ name, Icon }, j) => (
+                                            {p.tags.map(({ name, Icon }) => (
                                                 <span
                                                     key={name}
-                                                    className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-sm font-bold ${
-                                                        j % 2 ? "border-foreground bg-lime" : "border-primary bg-pink"
-                                                    }`}
+                                                    className="inline-flex items-center gap-1.5 rounded-md bg-card/[0.06] px-2.5 py-1.5 font-mono text-[11px] text-card/80"
                                                 >
-      {Icon && <Icon className="size-3.5" />}
+                  {Icon && <Icon className="size-3.5" style={{ color: accent }} />}
                                                     {name}
-    </span>
+                </span>
                                             ))}
                                         </div>
 
-                                        {p.url && (
-                                            <a
-                                                href={p.url}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="group mt-6 inline-flex w-fit items-center gap-4 rounded-full bg-foreground py-1.5 pl-5 pr-1.5 font-bold text-card"
-                                            >
-                                                View project
-                                                <span className="grid size-10 place-items-center rounded-full bg-primary text-foreground transition-transform group-hover:rotate-45">
-                  ↗
+                                        <div className="mt-auto pt-8">
+                                            {p.url ? (
+                                                <a
+                                                    href={p.url}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="group/btn inline-flex w-fit items-center gap-4 rounded-full py-1.5 pl-5 pr-1.5 font-bold text-foreground transition hover:-translate-y-0.5"
+                                                    style={{ background: accent }}
+                                                >
+                                                    View project
+                                                    <span className="grid size-10 place-items-center rounded-full bg-foreground text-card transition-transform group-hover/btn:rotate-45">
+                    ↗
+                  </span>
+                                                </a>
+                                            ) : (
+                                                <span className="inline-flex items-center gap-2 rounded-full border border-card/15 px-4 py-2 font-mono text-[11px] text-card/50">
+                  <i className="size-1.5 rounded-full" style={{ background: accent }} />
+                  CASE STUDY SOON
                 </span>
-                                            </a>
-                                        )}
+                                            )}
+                                        </div>
                                     </div>
 
-                                    {/* artwork */}
-                                    <div className="relative min-h-64 overflow-visible">
-                                        <div className="relative size-full overflow-hidden rounded-3xl border-2 border-foreground bg-foreground">
+                                    {/* artwork: browser frame */}
+                                    <div className="relative min-h-72 overflow-hidden rounded-2xl border border-card/10 bg-black/40">
+                                        <div className="flex items-center gap-2 border-b border-card/10 px-4 py-2.5">
+                                            <i className="size-2.5 rounded-full bg-card/20" />
+                                            <i className="size-2.5 rounded-full bg-card/20" />
+                                            <i className="size-2.5 rounded-full bg-card/20" />
+                                            <span className="ml-3 flex-1 truncate rounded-md bg-card/[0.06] px-3 py-1 font-mono text-[10px] text-card/45">
+                {p.url ? p.url.replace("https://", "") : `${p.name.toLowerCase().replace(/\s+/g, "")}.app`}
+              </span>
+                                        </div>
+
+                                        <div className="relative h-[calc(100%-41px)] min-h-60">
                                             {p.image ? (
-                                                <Image src={p.image} alt={p.name} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
+                                                <Image
+                                                    src={p.image}
+                                                    alt={p.name}
+                                                    fill
+                                                    sizes="(min-width: 768px) 55vw, 100vw"
+                                                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                                                />
                                             ) : (
-                                                <div className="grid size-full place-items-center bg-[radial-gradient(#fffbf522_1px,transparent_1px)] bg-[size:18px_18px] p-6 text-center">
-                  <span className="text-h3 text-transparent [-webkit-text-stroke:1px_#fffbf5aa]">
+                                                <div className="grid size-full place-items-center bg-[radial-gradient(#fffbf51a_1px,transparent_1px)] bg-[size:18px_18px] p-6 text-center">
+                  <span
+                      className="text-4xl font-black tracking-[-0.06em] text-transparent md:text-5xl"
+                      style={{ WebkitTextStroke: `1px ${accent}99` }}
+                  >
                     {p.name}
                   </span>
                                                 </div>
                                             )}
                                         </div>
-
-                                        {/* corner handles */}
-                                        {["-left-1.5 -top-1.5", "-right-1.5 -top-1.5", "-bottom-1.5 -left-1.5", "-bottom-1.5 -right-1.5"].map(
-                                            (pos) => (
-                                                <i key={pos} className={`absolute size-3 border-2 border-foreground bg-card ${pos}`} />
-                                            )
-                                        )}
-
-                                        <span className="absolute right-4 top-4 rounded-xl border border-card/40 bg-foreground px-4 py-2 font-mono text-sm font-semibold text-card">
-              ✳ ARTWORK
-            </span>
                                     </div>
-                                </div>
+                                </article>
                             </li>
                         );
                     })}
