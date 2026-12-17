@@ -13,8 +13,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mannu | Software Developer",
-  description: "Portfolio of Mannu, a full-stack software developer.",
+  title: "Emmanuel | Software Developer",
+  description: "Portfolio of Emmanuel Mulwa, a full-stack software developer.",
+    icons: {
+        icon: '/brain.svg'
+    }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

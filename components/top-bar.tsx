@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FiHome, FiUser, FiFolder, FiTool } from "react-icons/fi";
-
+import Image from "next/image";
 const links = [
     { id: "home", label: "Home", Icon: FiHome },
     { id: "about", label: "About", Icon: FiUser },
@@ -35,9 +35,10 @@ const TopBar = () => {
             <header className="absolute inset-x-0 top-0 z-40 mx-auto max-w-7xl px-6 py-4">
                 <Link
                     href="/"
-                    className="inline-block text-2xl font-black tracking-[-0.06em]"
+                    className="text-2xl font-black tracking-[-0.06em] flex items-center gap-2"
                 >
-                    Emmanuel<span className="text-primary">.</span>
+                    <Image src={'/brain.png'} alt={"brain"} width={28} height={28}/>
+                    mannuR<span className="text-primary">.</span>
                 </Link>
             </header>
 
